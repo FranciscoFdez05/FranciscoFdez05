@@ -28,13 +28,14 @@ Soy técnico superior en Desarrollo de Aplicaciones Multiplataforma (DAM). Hago 
 Pulsa en cada tipo para ver qué hace cada proyecto y su versión.
 
 <details>
-<summary><b>Plugins de Stream Deck</b> · Claude Code Utility, Spotifast Utility, Yapfast Utility</summary>
+<summary><b>Plugins de Stream Deck</b> · Claude Code Utility, Spotifast Utility, Yapfast Utility, Steam Utility</summary>
 
 | Proyecto | Qué hace | Versión |
 |---|---|---|
 | [Claude Code Utility](https://github.com/FranciscoFdez05/Claude-utility-streamdesk) | Vigila tus sesiones de Claude Code y responde a sus permisos | ![](https://img.shields.io/github/v/release/FranciscoFdez05/Claude-utility-streamdesk?label=&color=2346F0) |
 | [Spotifast Utility](https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk) | Controla la música de Spotifast | ![](https://img.shields.io/github/v/release/FranciscoFdez05/Spotifast-utility-streamdesk?label=&color=2346F0) |
 | [Yapfast Utility](https://github.com/FranciscoFdez05/Yapfast-utility-streamdesk) | Controla la llamada de voz de Yapfast | ![](https://img.shields.io/github/v/release/FranciscoFdez05/Yapfast-utility-streamdesk?label=&color=2346F0) |
+| [Steam Utility](https://github.com/FranciscoFdez05/Steam-utility-streamdesk) | Lanza juegos de Steam y muestra el tiempo de juego y las actualizaciones | ![](https://img.shields.io/github/v/release/FranciscoFdez05/Steam-utility-streamdesk?label=&color=2346F0) |
 
 </details>
 

@@ -23,6 +23,10 @@ const CATEGORIES = [
         es: 'Silencia el micrófono, ensordécete o sal de la llamada de voz de Yapfast. Las teclas muestran el estado real.',
         en: 'Mute your microphone, deafen yourself or leave the Yapfast voice call. The keys show the real state.',
         tech: 'TypeScript · Windows y Linux', techEn: 'TypeScript · Windows and Linux' },
+      { repo: 'Steam-utility-streamdesk', name: 'Steam Utility', field: '#1a1c26', short: 'Steam', logo: 'docs/logo.png', shot: 'docs/preview.png', docs: { en: 'README.en.md' },
+        es: 'Lanza tus juegos de Steam y consulta el tiempo de juego y las actualizaciones. Versión preliminar, proyecto no oficial.',
+        en: 'Launch your Steam games and check playtime and updates. Preliminary version, unofficial project.',
+        tech: 'TypeScript · Windows (Linux sin probar)', techEn: 'TypeScript · Windows (Linux untested)' },
     ],
   },
   {

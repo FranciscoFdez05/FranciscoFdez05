@@ -28,13 +28,14 @@ I hold a Spanish higher vocational degree in Multiplatform Application Developme
 Click a type to see what each project does and its version.
 
 <details>
-<summary><b>Stream Deck plugins</b> · Claude Code Utility, Spotifast Utility, Yapfast Utility</summary>
+<summary><b>Stream Deck plugins</b> · Claude Code Utility, Spotifast Utility, Yapfast Utility, Steam Utility</summary>
 
 | Project | What it does | Version |
 |---|---|---|
 | [Claude Code Utility](https://github.com/FranciscoFdez05/Claude-utility-streamdesk/blob/HEAD/README.en.md) | Watches your Claude Code sessions and answers their permission requests | ![](https://img.shields.io/github/v/release/FranciscoFdez05/Claude-utility-streamdesk?label=&color=2346F0) |
 | [Spotifast Utility](https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk/blob/HEAD/README.en.md) | Controls Spotifast music | ![](https://img.shields.io/github/v/release/FranciscoFdez05/Spotifast-utility-streamdesk?label=&color=2346F0) |
 | [Yapfast Utility](https://github.com/FranciscoFdez05/Yapfast-utility-streamdesk/blob/HEAD/README.en.md) | Controls the Yapfast voice call | ![](https://img.shields.io/github/v/release/FranciscoFdez05/Yapfast-utility-streamdesk?label=&color=2346F0) |
+| [Steam Utility](https://github.com/FranciscoFdez05/Steam-utility-streamdesk/blob/HEAD/README.en.md) | Launches Steam games and shows playtime and updates | ![](https://img.shields.io/github/v/release/FranciscoFdez05/Steam-utility-streamdesk?label=&color=2346F0) |
 
 </details>
 
