@@ -1,5 +1,5 @@
 <p align="center">
-  <b>Español</b> · <a href="README.en.md"><img src="https://img.shields.io/badge/README-English-2346F0" alt="Read in English" /></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/Espa%C3%B1ol-2346F0?style=for-the-badge" alt="Español (idioma actual)" /></a> <a href="README.en.md"><img src="https://img.shields.io/badge/English-484F58?style=for-the-badge" alt="Read in English" /></a>
 </p>
 
 <h1 align="center">Francisco</h1>
@@ -12,13 +12,7 @@
   <a href="https://franciscofdez05.github.io/FranciscoFdez05/?lang=es"><img src="https://img.shields.io/badge/Ver_todos_mis_proyectos-2346F0?style=for-the-badge" alt="Ver todos mis proyectos" /></a>
 </p>
 
-## Sobre mí
-
 Soy técnico superior en Desarrollo de Aplicaciones Multiplataforma (DAM). Hago plugins, extensiones, herramientas de escritorio y aplicaciones que puedes alojar en tu propio servidor. Me interesan el hacking ético y la seguridad en blockchain.
-
-Fuera del código, me gustan los videojuegos, viajar y descubrir tecnologías nuevas.
-
-## Tecnologías
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-512BD4)
@@ -31,7 +25,10 @@ Fuera del código, me gustan los videojuegos, viajar y descubrir tecnologías nu
 
 ## Proyectos
 
-### Plugins de Stream Deck
+Pulsa en cada tipo para ver qué hace cada proyecto y su versión.
+
+<details>
+<summary><b>Plugins de Stream Deck</b> · Claude Code Utility, Spotifast Utility, Yapfast Utility</summary>
 
 | Proyecto | Qué hace | Versión |
 |---|---|---|
@@ -39,7 +36,10 @@ Fuera del código, me gustan los videojuegos, viajar y descubrir tecnologías nu
 | [Spotifast Utility](https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk) | Controla la música de Spotifast | ![](https://img.shields.io/github/v/release/FranciscoFdez05/Spotifast-utility-streamdesk?label=&color=2346F0) |
 | [Yapfast Utility](https://github.com/FranciscoFdez05/Yapfast-utility-streamdesk) | Controla la llamada de voz de Yapfast | ![](https://img.shields.io/github/v/release/FranciscoFdez05/Yapfast-utility-streamdesk?label=&color=2346F0) |
 
-### Extensiones de navegador
+</details>
+
+<details>
+<summary><b>Extensiones de navegador</b> · DarkLightMode, YT-Download, speedController, volumeBooster</summary>
 
 | Proyecto | Qué hace | Versión |
 |---|---|---|
@@ -48,7 +48,10 @@ Fuera del código, me gustan los videojuegos, viajar y descubrir tecnologías nu
 | [speedController](https://github.com/FranciscoFdez05/speedController) | Cambia la velocidad de vídeos y audios, de 0.1x a 16x | ![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFranciscoFdez05%2FspeedController%2FHEAD%2FCHANGELOG.md&search=%23%23%20%5C%5B%28%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B%29&replace=v%241&label=&color=2346F0) |
 | [volumeBooster](https://github.com/FranciscoFdez05/volumeBooster) | Sube el volumen de una pestaña hasta el 500 % | ![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFranciscoFdez05%2FvolumeBooster%2FHEAD%2FCHANGELOG.md&search=%23%23%20%5C%5B%28%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B%29&replace=v%241&label=&color=2346F0) |
 
-### Aplicaciones de servidor web
+</details>
+
+<details>
+<summary><b>Aplicaciones de servidor web</b> · DockerManager, WebsTools, httpWebServer, PorfolioManager</summary>
 
 | Proyecto | Qué hace | Versión |
 |---|---|---|
@@ -57,7 +60,10 @@ Fuera del código, me gustan los videojuegos, viajar y descubrir tecnologías nu
 | [httpWebServer](https://github.com/FranciscoFdez05/httpWebServer) | Comparte archivos con usuarios, permisos y cifrado | ![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFranciscoFdez05%2FhttpWebServer%2FHEAD%2FCHANGELOG.md&search=%23%23%20%5C%5B%28%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B%29&replace=v%241&label=&color=2346F0) |
 | [PorfolioManager](https://github.com/FranciscoFdez05/PorfolioManager/blob/HEAD/docs/README-ESP.md) | Sigue tu cartera de inversión | ![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFranciscoFdez05%2FPorfolioManager%2FHEAD%2FCHANGELOG.md&search=%23%23%20%5C%5B%28%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B%29&replace=v%241&label=&color=2346F0) |
 
-### Herramientas
+</details>
+
+<details>
+<summary><b>Herramientas</b> · FileTools, HashVerifier, MediaGrab, HttpServer, SystemShredder, widgetManager</summary>
 
 | Proyecto | Qué hace | Versión |
 |---|---|---|
@@ -68,7 +74,10 @@ Fuera del código, me gustan los videojuegos, viajar y descubrir tecnologías nu
 | [SystemShredder](https://github.com/FranciscoFdez05/SystemShredder/blob/HEAD/docs/README-ESP.md) | Cierra procesos bloqueados y destruye archivos | ![](https://img.shields.io/github/v/release/FranciscoFdez05/SystemShredder?label=&color=2346F0) |
 | [widgetManager](https://github.com/FranciscoFdez05/widgetManager) | Widgets de escritorio para Ubuntu con GNOME |  |
 
-### Ciberseguridad
+</details>
+
+<details>
+<summary><b>Ciberseguridad</b> · NetAnalyzer, MetadataManager, AircrackManager, OSINTelegramBot</summary>
 
 | Proyecto | Qué hace | Versión |
 |---|---|---|
@@ -76,6 +85,8 @@ Fuera del código, me gustan los videojuegos, viajar y descubrir tecnologías nu
 | [MetadataManager](https://github.com/FranciscoFdez05/MetadataManager) | Lee, edita y elimina metadatos | ![](https://img.shields.io/github/v/release/FranciscoFdez05/MetadataManager?label=&color=2346F0) |
 | [AircrackManager](https://github.com/FranciscoFdez05/AircrakManager) | Audita redes wifi con aircrack-ng | ![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFranciscoFdez05%2FAircrakManager%2FHEAD%2FCHANGELOG.md&search=%23%23%20%5C%5B%28%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B%29&replace=v%241&label=&color=2346F0) |
 | [OSINTelegramBot](https://github.com/FranciscoFdez05/OSINTelegramBot/blob/HEAD/docs/README-ESP.md) | Ejecuta herramientas OSINT desde Telegram | ![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFranciscoFdez05%2FOSINTelegramBot%2FHEAD%2FCHANGELOG.md&search=%23%23%20%5C%5B%28%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B%29&replace=v%241&label=&color=2346F0) |
+
+</details>
 
 ## Contribuciones
 

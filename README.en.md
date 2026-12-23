@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="README.md"><img src="https://img.shields.io/badge/README-Espa%C3%B1ol-2346F0" alt="Leer en español" /></a> · <b>English</b>
+  <a href="README.md"><img src="https://img.shields.io/badge/Espa%C3%B1ol-484F58?style=for-the-badge" alt="Leer en español" /></a> <a href="README.en.md"><img src="https://img.shields.io/badge/English-2346F0?style=for-the-badge" alt="English (current language)" /></a>
 </p>
 
 <h1 align="center">Francisco</h1>
@@ -12,13 +12,7 @@
   <a href="https://franciscofdez05.github.io/FranciscoFdez05/?lang=en"><img src="https://img.shields.io/badge/See_all_my_projects-2346F0?style=for-the-badge" alt="See all my projects" /></a>
 </p>
 
-## About me
-
 I hold a Spanish higher vocational degree in Multiplatform Application Development (DAM). I build plugins, extensions, desktop tools and apps you can host on your own server. My interests are ethical hacking and blockchain security.
-
-Away from code, I enjoy gaming, travelling and discovering new technologies.
-
-## Technologies
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-512BD4)
@@ -31,7 +25,10 @@ Away from code, I enjoy gaming, travelling and discovering new technologies.
 
 ## Projects
 
-### Stream Deck plugins
+Click a type to see what each project does and its version.
+
+<details>
+<summary><b>Stream Deck plugins</b> · Claude Code Utility, Spotifast Utility, Yapfast Utility</summary>
 
 | Project | What it does | Version |
 |---|---|---|
@@ -39,7 +36,10 @@ Away from code, I enjoy gaming, travelling and discovering new technologies.
 | [Spotifast Utility](https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk/blob/HEAD/README.en.md) | Controls Spotifast music | ![](https://img.shields.io/github/v/release/FranciscoFdez05/Spotifast-utility-streamdesk?label=&color=2346F0) |
 | [Yapfast Utility](https://github.com/FranciscoFdez05/Yapfast-utility-streamdesk/blob/HEAD/README.en.md) | Controls the Yapfast voice call | ![](https://img.shields.io/github/v/release/FranciscoFdez05/Yapfast-utility-streamdesk?label=&color=2346F0) |
 
-### Browser extensions
+</details>
+
+<details>
+<summary><b>Browser extensions</b> · DarkLightMode, YT-Download, speedController, volumeBooster</summary>
 
 | Project | What it does | Version |
 |---|---|---|
@@ -48,7 +48,10 @@ Away from code, I enjoy gaming, travelling and discovering new technologies.
 | [speedController](https://github.com/FranciscoFdez05/speedController/blob/HEAD/README.en.md) | Changes video and audio speed, from 0.1x to 16x | ![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFranciscoFdez05%2FspeedController%2FHEAD%2FCHANGELOG.md&search=%23%23%20%5C%5B%28%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B%29&replace=v%241&label=&color=2346F0) |
 | [volumeBooster](https://github.com/FranciscoFdez05/volumeBooster/blob/HEAD/README.en.md) | Boosts a tab's volume up to 500% | ![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFranciscoFdez05%2FvolumeBooster%2FHEAD%2FCHANGELOG.md&search=%23%23%20%5C%5B%28%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B%29&replace=v%241&label=&color=2346F0) |
 
-### Web server apps
+</details>
+
+<details>
+<summary><b>Web server apps</b> · DockerManager, WebsTools, httpWebServer, PorfolioManager</summary>
 
 | Project | What it does | Version |
 |---|---|---|
@@ -57,7 +60,10 @@ Away from code, I enjoy gaming, travelling and discovering new technologies.
 | [httpWebServer](https://github.com/FranciscoFdez05/httpWebServer) | Shares files with users, permissions and encryption | ![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFranciscoFdez05%2FhttpWebServer%2FHEAD%2FCHANGELOG.md&search=%23%23%20%5C%5B%28%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B%29&replace=v%241&label=&color=2346F0) |
 | [PorfolioManager](https://github.com/FranciscoFdez05/PorfolioManager) | Tracks your investment portfolio | ![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFranciscoFdez05%2FPorfolioManager%2FHEAD%2FCHANGELOG.md&search=%23%23%20%5C%5B%28%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B%29&replace=v%241&label=&color=2346F0) |
 
-### Tools
+</details>
+
+<details>
+<summary><b>Tools</b> · FileTools, HashVerifier, MediaGrab, HttpServer, SystemShredder, widgetManager</summary>
 
 | Project | What it does | Version |
 |---|---|---|
@@ -68,7 +74,10 @@ Away from code, I enjoy gaming, travelling and discovering new technologies.
 | [SystemShredder](https://github.com/FranciscoFdez05/SystemShredder) | Ends stuck processes and destroys files | ![](https://img.shields.io/github/v/release/FranciscoFdez05/SystemShredder?label=&color=2346F0) |
 | [widgetManager](https://github.com/FranciscoFdez05/widgetManager) | Desktop widgets for Ubuntu with GNOME |  |
 
-### Cybersecurity
+</details>
+
+<details>
+<summary><b>Cybersecurity</b> · NetAnalyzer, MetadataManager, AircrackManager, OSINTelegramBot</summary>
 
 | Project | What it does | Version |
 |---|---|---|
@@ -76,6 +85,8 @@ Away from code, I enjoy gaming, travelling and discovering new technologies.
 | [MetadataManager](https://github.com/FranciscoFdez05/MetadataManager) | Reads, edits and removes metadata | ![](https://img.shields.io/github/v/release/FranciscoFdez05/MetadataManager?label=&color=2346F0) |
 | [AircrackManager](https://github.com/FranciscoFdez05/AircrakManager) | Audits Wi-Fi networks with aircrack-ng | ![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFranciscoFdez05%2FAircrakManager%2FHEAD%2FCHANGELOG.md&search=%23%23%20%5C%5B%28%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B%29&replace=v%241&label=&color=2346F0) |
 | [OSINTelegramBot](https://github.com/FranciscoFdez05/OSINTelegramBot) | Runs OSINT tools from Telegram | ![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFranciscoFdez05%2FOSINTelegramBot%2FHEAD%2FCHANGELOG.md&search=%23%23%20%5C%5B%28%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B%29&replace=v%241&label=&color=2346F0) |
+
+</details>
 
 ## Contributions
 
