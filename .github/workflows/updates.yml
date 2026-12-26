@@ -1,0 +1,40 @@
+name: Update latest releases in the READMEs
+
+on:
+  schedule: # every hour, away from the busy minute 0
+    - cron: "17 * * * *"
+
+  workflow_dispatch:
+
+  push:
+    branches:
+    - main
+
+concurrency:
+  group: updates
+
+jobs:
+  updates:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: write the latest releases
+        run: node .github/scripts/updates.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: commit if something changed
+        run: |
+          git add README.md README.en.md updates.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update latest releases"
+          git push

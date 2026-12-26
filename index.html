@@ -159,6 +159,16 @@ button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-decorat
 #web-server{--bg:#1d1a4d}
 #tools{--bg:#43204f}
 #security{--bg:#06303a}
+/* Novedades: las últimas versiones publicadas. La altura no cambia al llegar los datos. */
+.news{padding:clamp(28px,3vw,44px) max(5vw,16px);max-width:calc(1240px + 10vw);margin:auto}
+.news h2{font-size:clamp(24px,2.4vw,32px)}
+.news ol{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.news li{height:76px;border-radius:14px;background:#171923;box-shadow:inset 0 0 0 1px #ffffff1f}
+.news a{display:flex;align-items:center;gap:14px;height:100%;padding:0 16px;border-radius:inherit;color:inherit;text-decoration:none;transition:background-color .2s}
+.news a:hover{background:#ffffff14}
+.news .logo{flex:none;width:40px;height:40px;object-fit:contain}
+.news a>span,.news b,.news small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.news small{font-size:14px;color:var(--soft)}
 nav{position:sticky;top:0;z-index:3;background:#06070b}
 nav div{position:relative;display:flex;gap:28px;overflow-x:auto;padding:0 max(5vw,16px);max-width:calc(1240px + 10vw);margin:auto;scrollbar-width:none}
 nav a{flex:none;line-height:60px;font-weight:500;color:var(--soft);text-decoration:none;transition:color .3s}
@@ -222,6 +232,7 @@ footer a{color:#fff}
 footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px}
 footer p+p{margin-top:12px}
 @media(max-width:860px){
+  .news ol{grid-template-columns:repeat(2,minmax(0,1fr))}
   footer .in{grid-template-columns:minmax(0,1fr)}
   .list.three{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -266,7 +277,7 @@ footer p+p{margin-top:12px}
 @media(max-width:899px){.places{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}}
 @media(min-width:641px) and (max-width:899px){.icons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){footer.band{padding-bottom:96px}}
-@media(max-width:640px){.places{grid-template-columns:minmax(0,1fr)}.list,.list.three{grid-template-columns:minmax(0,1fr)}.shot{height:220px}.head{gap:0 16px}.head p{font-size:15px;line-height:1.4}}
+@media(max-width:640px){.news ol{grid-template-columns:minmax(0,1fr)}.places{grid-template-columns:minmax(0,1fr)}.list,.list.three{grid-template-columns:minmax(0,1fr)}.shot{height:220px}.head{gap:0 16px}.head p{font-size:15px;line-height:1.4}}
 [data-motion=soft] :is(.box *,nav i){transition:none}
 [data-motion=soft] .box *:not(.scope,.scope a),[data-motion=soft] .bar::after{animation:none}
 [data-motion=soft] .scope{--t:10s}
@@ -286,12 +297,16 @@ footer p+p{margin-top:12px}
         <h1><span lang="es">Francisco, desarrollo de software y ciberseguridad</span><span lang="en">Francisco, software development and cybersecurity</span></h1>
         <p lang="es">Desde Murcia, España. Estos son todos mis proyectos públicos, cada uno en su sitio. Elige uno para ver qué hace.</p>
         <p lang="en">Based in Murcia, Spain. These are all my public projects, each in its natural place. Pick one to see what it does.</p>
-        <div class="act"><a href="https://github.com/FranciscoFdez05?tab=repositories"><span lang="es">Perfil de GitHub</span><span lang="en">GitHub profile</span></a></div>
+        <div class="act"><a href="https://github.com/FranciscoFdez05?tab=repositories"><span lang="es">Perfil de GitHub</span><span lang="en">GitHub profile</span></a><a href="#updates"><span lang="es">Últimas novedades</span><span lang="en">Latest updates</span></a></div>
       </div>
     </div>
   </div>
 </header>
 <div id="stage">
+<div class="news" id="updates">
+  <h2><span lang="es">Últimas novedades</span><span lang="en">Latest updates</span></h2>
+  <ol id="news"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+</div>
 <nav aria-label="Categorías / Categories"><div id="nav"></div></nav>
 <main id="main"><noscript><p class="band">Activa JavaScript o visita / Enable JavaScript or visit <a href="https://github.com/FranciscoFdez05?tab=repositories">GitHub</a>.</p></noscript></main>
 </div>
@@ -455,11 +470,11 @@ const mark = () => {
   $('nav').lastChild.style.transform = `translateX(${a.offsetLeft}px) scaleX(${a.offsetWidth / 100})`;
   $('nav').scrollTo({ left: a.offsetLeft - ($('nav').clientWidth - a.offsetWidth) / 2 });
 };
-/* Lleva a una categoría o a un proyecto, esté donde esté dentro de su escena. */
+/* Lleva a las novedades, a una categoría o a un proyecto, esté donde esté dentro de su escena. */
 const go = (id, smooth) => {
-  const s = scenes.find(s => s.c.id === id || s.c.items.some(p => p.repo === id)); if (!s) return false;
-  const k = s.cards.find(k => k.a.id === id);
-  let y = s.top + (full() ? s.intro + 2 : -60);
+  const s = scenes.find(s => s.c.id === id || s.c.items.some(p => p.repo === id)); if (!s && (id !== 'updates' || $(id).hidden)) return false;
+  const k = s?.cards.find(k => k.a.id === id);
+  let y = s ? s.top + (full() ? s.intro + 2 : -60) : $(id).getBoundingClientRect().top + scrollY;
   if (k && full()) y += Math.min(s.dist, Math.max(0, k.x + k.w / 2 - vw / 2));
   else if (k) y = k.a.getBoundingClientRect().top + scrollY - 90;
   document.querySelector('.hit')?.classList.remove('hit'); k?.a.classList.add('hit');
@@ -641,7 +656,24 @@ const paint = (repo, x) => {
     ? `<a href="${GH}${esc(repo)}/blob/HEAD/CHANGELOG.md">${two('Novedades', "What's new")}</a>`
     : `<a class="get" href="${esc(x.file || `${GH}${repo}/releases/latest`)}">${two('Descargar', 'Download')}</a>`;
 };
-const versions = list => Promise.all(list.map(async ({ repo }) => {
+/* Novedades: las últimas versiones de todos los proyectos, de la más reciente a la más antigua.
+   Si GitHub no da la fecha de algún release se usa updates.json, que mantiene al día la Action updates.yml. */
+const found = [];
+const news = async () => {
+  let list = found.filter(n => n.x?.date).sort((a, b) => b.x.date.localeCompare(a.x.date)).slice(0, 6);
+  if (!list.length || found.some(n => n.x && !n.x.date && !n.x.log)) {
+    const saved = await fetch('updates.json').then(r => r.ok ? r.json() : []).catch(() => []);
+    list = saved.map(x => ({ p: all.find(p => p.repo === x.repo) || { repo: x.repo, name: x.repo }, x }));
+  }
+  const hide = !list.length;
+  const at = (d, l) => new Date(d.slice(0, 10) + 'T12:00').toLocaleDateString(l, { day: 'numeric', month: 'short', year: 'numeric' });
+  $('news').innerHTML = list.map(({ p, x }) => `<li><a href="${GH}${esc(p.repo)}/${x.log ? 'blob/HEAD/CHANGELOG.md' : 'releases/latest'}">${logo(p)}<span><b>${esc(p.name)}</b><small>${two(`v${x.v} · ${at(x.date, 'es')}`, `v${x.v} · ${at(x.date, 'en')}`)}</small></span></a></li>`).join('');
+  $('updates').hidden = hide;
+  document.querySelector('.act a[href="#updates"]').hidden = hide;
+  measure(); mark();
+};
+const versions = list => Promise.all(list.map(async p => {
+  const { repo } = p;
   let rel = await remember('release:' + repo, async () => {
     const r = await api(`repos/${USER}/${repo}/releases/latest`);
     /* Con un solo archivo se descarga directamente; con varios se abre el release para elegir. */
@@ -649,8 +681,9 @@ const versions = list => Promise.all(list.map(async ({ repo }) => {
     return r && { v: r.tag_name.replace(/^v/i, ''), date: r.published_at, file: files.length === 1 ? files[0] : '' };
   });
   if (rel === undefined) rel = await shield(repo).catch(() => null);
-  paint(repo, rel || await changelog(repo).catch(() => null));
-}));
+  const x = rel || await changelog(repo).catch(() => null);
+  paint(repo, x); found.push({ p, x });
+})).then(news);
 versions(all);
 
 /* Los repositorios públicos que aún no estén en projects.js salen al final. */

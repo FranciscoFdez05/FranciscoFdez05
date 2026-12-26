@@ -26,6 +26,10 @@ const CATEGORIES = [
         es: 'Lanza tus juegos de Steam y consulta el tiempo de juego y las actualizaciones. Versión preliminar, proyecto no oficial.',
         en: 'Launch your Steam games and check playtime and updates. Preliminary version, unofficial project.',
         tech: 'TypeScript · Windows (Linux sin probar)', techEn: 'TypeScript · Windows (Linux untested)' },
+      { repo: 'VSCode-utility-streamdesk', name: 'VSCode Utility', field: '#1a1c26', short: 'VS Code', logo: 'assets/logo.svg', shot: 'assets/preview.png',
+        es: 'Controla y vigila Visual Studio Code: Git, tareas, depuración, terminal y errores, con el estado real en las teclas.',
+        en: 'Control and monitor Visual Studio Code: Git, tasks, debugging, terminal and errors, with the real state on the keys.',
+        tech: 'TypeScript · Windows y Linux', techEn: 'TypeScript · Windows and Linux' },
     ],
   },
   {

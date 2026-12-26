@@ -23,12 +23,29 @@ Soy técnico superior en Desarrollo de Aplicaciones Multiplataforma (DAM). Hago 
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)
 
+## Últimas novedades
+
+Las versiones más recientes de mis proyectos.
+
+<!-- UPDATES:START -->
+
+| Proyecto | Versión | Fecha |
+|---|---|---|
+| [PorfolioManager](https://github.com/FranciscoFdez05/PorfolioManager) | [v6.7.0](https://github.com/FranciscoFdez05/PorfolioManager/releases/tag/v6.7.0) | 26 dic 2026 |
+| [YT-Download](https://github.com/FranciscoFdez05/YT-Download) | [v1.1.1](https://github.com/FranciscoFdez05/YT-Download/releases/tag/v1.1.1) | 26 dic 2026 |
+| [DockerManager](https://github.com/FranciscoFdez05/DockerManager) | [v1.10.0](https://github.com/FranciscoFdez05/DockerManager/releases/tag/v1.10.0) | 26 dic 2026 |
+| [VSCode Utility](https://github.com/FranciscoFdez05/VSCode-utility-streamdesk) | [v0.4.0](https://github.com/FranciscoFdez05/VSCode-utility-streamdesk/releases/tag/v0.4.0) | 26 dic 2026 |
+| [AircrackManager](https://github.com/FranciscoFdez05/AircrakManager) | [v1.0.1](https://github.com/FranciscoFdez05/AircrakManager/releases/tag/v1.0.1) | 24 dic 2026 |
+| [MetadataManager](https://github.com/FranciscoFdez05/MetadataManager) | [v2.2.0](https://github.com/FranciscoFdez05/MetadataManager/releases/tag/v2.2.0) | 23 dic 2026 |
+
+<!-- UPDATES:END -->
+
 ## Proyectos
 
 Pulsa en cada tipo para ver qué hace cada proyecto y su versión.
 
 <details>
-<summary><b>Plugins de Stream Deck</b> · Claude Code Utility, Spotifast Utility, Yapfast Utility, Steam Utility</summary>
+<summary><b>Plugins de Stream Deck</b> · Claude Code Utility, Spotifast Utility, Yapfast Utility, Steam Utility, VSCode Utility</summary>
 
 | Proyecto | Qué hace | Versión |
 |---|---|---|
@@ -36,6 +53,7 @@ Pulsa en cada tipo para ver qué hace cada proyecto y su versión.
 | [Spotifast Utility](https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk) | Controla la música de Spotifast | ![](https://img.shields.io/github/v/release/FranciscoFdez05/Spotifast-utility-streamdesk?label=&color=2346F0) |
 | [Yapfast Utility](https://github.com/FranciscoFdez05/Yapfast-utility-streamdesk) | Controla la llamada de voz de Yapfast | ![](https://img.shields.io/github/v/release/FranciscoFdez05/Yapfast-utility-streamdesk?label=&color=2346F0) |
 | [Steam Utility](https://github.com/FranciscoFdez05/Steam-utility-streamdesk) | Lanza juegos de Steam y muestra el tiempo de juego y las actualizaciones | ![](https://img.shields.io/github/v/release/FranciscoFdez05/Steam-utility-streamdesk?label=&color=2346F0) |
+| [VSCode Utility](https://github.com/FranciscoFdez05/VSCode-utility-streamdesk) | Controla y vigila Visual Studio Code: Git, tareas, depuración y terminal | ![](https://img.shields.io/github/v/release/FranciscoFdez05/VSCode-utility-streamdesk?label=&color=2346F0) |
 
 </details>
 
