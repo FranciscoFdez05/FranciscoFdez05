@@ -1,4 +1,4 @@
-name: Update latest releases in the READMEs
+name: Update latest releases on the website
 
 on:
   schedule: # every hour, away from the busy minute 0
@@ -32,7 +32,7 @@ jobs:
 
       - name: commit if something changed
         run: |
-          git add README.md README.en.md updates.json
+          git add updates.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -657,12 +657,13 @@ const paint = (repo, x) => {
     : `<a class="get" href="${esc(x.file || `${GH}${repo}/releases/latest`)}">${two('Descargar', 'Download')}</a>`;
 };
 /* Novedades: las últimas versiones de todos los proyectos, de la más reciente a la más antigua.
-   Si GitHub no da la fecha de algún release se usa updates.json, que mantiene al día la Action updates.yml. */
+   Si GitHub no da la fecha de algún release se usa updates.json, que mantiene al día la Action updates.yml.
+   Se lee del repositorio y no de la web publicada, así no depende de que GitHub Pages se vuelva a generar. */
 const found = [];
 const news = async () => {
   let list = found.filter(n => n.x?.date).sort((a, b) => b.x.date.localeCompare(a.x.date)).slice(0, 6);
   if (!list.length || found.some(n => n.x && !n.x.date && !n.x.log)) {
-    const saved = await fetch('updates.json').then(r => r.ok ? r.json() : []).catch(() => []);
+    const saved = await fetch(`${RAW}${USER}/HEAD/updates.json`).then(r => r.ok ? r.json() : []).catch(() => []);
     list = saved.map(x => ({ p: all.find(p => p.repo === x.repo) || { repo: x.repo, name: x.repo }, x }));
   }
   const hide = !list.length;

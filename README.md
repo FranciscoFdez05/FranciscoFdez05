@@ -23,7 +23,6 @@ Soy técnico superior en Desarrollo de Aplicaciones Multiplataforma (DAM). Hago 
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)
 
-
 ## Proyectos
 
 Pulsa en cada tipo para ver qué hace cada proyecto y su versión.
