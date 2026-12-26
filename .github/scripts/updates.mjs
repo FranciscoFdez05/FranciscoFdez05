@@ -1,4 +1,4 @@
-/* Escribe las últimas versiones publicadas en updates.json, que la web usa cuando GitHub no le responde.
+/* Escribe en updates.json los repositorios con actividad más reciente (subida o release), que la web usa cuando GitHub no le responde.
    Solo se consultan repositorios públicos.
    Uso: node .github/scripts/updates.mjs (con GITHUB_TOKEN, más consultas por hora) */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -17,20 +17,19 @@ const get = async (url, headers = {}) => {
 const api = async path => (await get('https://api.github.com/' + path, {
   accept: 'application/vnd.github+json', ...(token && { authorization: `Bearer ${token}` }) }))?.json();
 
-/* Igual que en la web: el último release o, si no hay, la primera versión con fecha del CHANGELOG.md. */
-const latest = async repo => {
+/* Igual que en la web: la versión es la del último release o, si no hay, la primera del CHANGELOG.md. */
+const latest = async ({ name: repo, pushed_at }) => {
   const r = await api(`repos/${USER}/${repo}/releases/latest`);
-  if (r) return { repo, v: r.tag_name.replace(/^v/i, ''), date: r.published_at };
+  if (r) return { repo, v: r.tag_name.replace(/^v/i, ''), date: r.published_at > pushed_at ? r.published_at : pushed_at };
   const log = await (await get(`https://raw.githubusercontent.com/${USER}/${repo}/HEAD/CHANGELOG.md`))?.text();
-  const m = log?.match(/^##\s*\[?v?(\d+(?:\.\d+)+)\]?(?:.*?(\d{4}-\d\d-\d\d))?/mi);
-  return m?.[2] ? { repo, v: m[1], date: m[2], log: true } : null;
+  return { repo, v: log?.match(/^##\s*\[?v?(\d+(?:\.\d+)+)/mi)?.[1], date: pushed_at };
 };
 
-const repos = (await api(`users/${USER}/repos?per_page=100`)).filter(r => !r.fork && r.name !== USER).map(r => r.name);
-const news = (await Promise.all(repos.map(latest))).filter(Boolean)
+const repos = (await api(`users/${USER}/repos?per_page=100&sort=pushed`)).filter(r => !r.fork && r.name !== USER);
+const news = (await Promise.all(repos.map(latest)))
   .sort((a, b) => b.date.localeCompare(a.date) || a.repo.localeCompare(b.repo)).slice(0, COUNT);
-if (!news.length) throw new Error('No se ha encontrado ninguna versión');
+if (!news.length) throw new Error('No se ha encontrado ningún repositorio');
 
-const json = new URL('updates.json', root), data = JSON.stringify(news.map(({ repo, v, date, log }) => ({ repo, v, date, log })), null, 2) + '\n';
+const json = new URL('updates.json', root), data = JSON.stringify(news, null, 2) + '\n';
 let before = ''; try { before = readFileSync(json, 'utf8').replaceAll('\r\n', '\n') } catch {}
 if (data !== before) { writeFileSync(json, data); console.log('Actualizado: updates.json') }

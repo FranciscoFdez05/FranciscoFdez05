@@ -159,7 +159,7 @@ button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-decorat
 #web-server{--bg:#1d1a4d}
 #tools{--bg:#43204f}
 #security{--bg:#06303a}
-/* Novedades: las últimas versiones publicadas. La altura no cambia al llegar los datos. */
+/* Novedades: los repositorios con actividad más reciente. La altura no cambia al llegar los datos. */
 .news{padding:clamp(28px,3vw,44px) max(5vw,16px);max-width:calc(1240px + 10vw);margin:auto}
 .news h2{font-size:clamp(24px,2.4vw,32px)}
 .news ol{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -621,13 +621,14 @@ const setLang = l => {
 for (const l of ['es', 'en']) $('b-' + l).onclick = () => { setLang(l); try { localStorage.setItem('lang', l) } catch {} };
 setLang(document.documentElement.lang);
 
-/* Datos de GitHub. Se guardan una hora en el navegador: GitHub permite 60 consultas por hora y visitante. */
-const HOUR = 36e5;
-const read = k => { try { return JSON.parse(localStorage.getItem(k)) } catch { return null } };
-const remember = async (key, load) => {
+/* Datos de GitHub. Se guardan un rato en el navegador: GitHub permite 60 consultas por hora y visitante.
+   Con «since» se descarta lo guardado antes de esa fecha, por ejemplo la última subida al repositorio. */
+const MIN = 6e4, HOUR = 36e5, mem = {};
+const read = k => { try { return mem[k] || JSON.parse(localStorage.getItem(k)) } catch { return null } };
+const remember = async (key, load, ttl = HOUR, since = 0) => {
   const old = read(key);
-  if (old && Date.now() - old.t < HOUR) return old.d;
-  try { const d = await load(); try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d })) } catch {} return d }
+  if (old && Date.now() - old.t < ttl && old.t > since) return old.d;
+  try { const d = await load(); mem[key] = { t: Date.now(), d }; try { localStorage.setItem(key, JSON.stringify(mem[key])) } catch {} return d }
   catch { return old?.d }
 };
 const api = async path => {
@@ -656,47 +657,74 @@ const paint = (repo, x) => {
     ? `<a href="${GH}${esc(repo)}/blob/HEAD/CHANGELOG.md">${two('Novedades', "What's new")}</a>`
     : `<a class="get" href="${esc(x.file || `${GH}${repo}/releases/latest`)}">${two('Descargar', 'Download')}</a>`;
 };
-/* Novedades: las últimas versiones de todos los proyectos, de la más reciente a la más antigua.
-   Si GitHub no da la fecha de algún release se usa updates.json, que mantiene al día la Action updates.yml.
-   Se lee del repositorio y no de la web publicada, así no depende de que GitHub Pages se vuelva a generar. */
-const found = [];
-const news = async () => {
-  let list = found.filter(n => n.x?.date).sort((a, b) => b.x.date.localeCompare(a.x.date)).slice(0, 6);
-  if (!list.length || found.some(n => n.x && !n.x.date && !n.x.log)) {
-    const saved = await fetch(`${RAW}${USER}/HEAD/updates.json`).then(r => r.ok ? r.json() : []).catch(() => []);
-    list = saved.map(x => ({ p: all.find(p => p.repo === x.repo) || { repo: x.repo, name: x.repo }, x }));
-  }
-  const hide = !list.length;
-  const at = (d, l) => new Date(d.slice(0, 10) + 'T12:00').toLocaleDateString(l, { day: 'numeric', month: 'short', year: 'numeric' });
-  $('news').innerHTML = list.map(({ p, x }) => `<li><a href="${GH}${esc(p.repo)}/${x.log ? 'blob/HEAD/CHANGELOG.md' : 'releases/latest'}">${logo(p)}<span><b>${esc(p.name)}</b><small>${two(`v${x.v} · ${at(x.date, 'es')}`, `v${x.v} · ${at(x.date, 'en')}`)}</small></span></a></li>`).join('');
-  $('updates').hidden = hide;
-  document.querySelector('.act a[href="#updates"]').hidden = hide;
-  measure(); mark();
-};
-const versions = list => Promise.all(list.map(async p => {
-  const { repo } = p;
+/* Repositorios públicos con la fecha de su última subida. Una sola consulta, que se repite a los 3 minutos. */
+const repos = () => remember('repos:2', async () => (await api(`users/${USER}/repos?per_page=100&sort=pushed`))
+  .filter(r => !r.fork && r.name !== USER)
+  .map(({ name, description, language, pushed_at }) => ({ name, description, language, pushed: pushed_at })), 3 * MIN);
+
+const version = async (repo, pushed) => {
+  const at = Date.parse(pushed) || 0;
+  /* Tras una subida suele llegar un release: durante esa hora se comprueba más a menudo. */
   let rel = await remember('release:' + repo, async () => {
     const r = await api(`repos/${USER}/${repo}/releases/latest`);
     /* Con un solo archivo se descarga directamente; con varios se abre el release para elegir. */
     const files = (r?.assets || []).map(a => a.browser_download_url).filter(u => u.startsWith(GH + repo + '/') && !/\.(sha\d+|md5|sig|asc|blockmap)$/i.test(u));
     return r && { v: r.tag_name.replace(/^v/i, ''), date: r.published_at, file: files.length === 1 ? files[0] : '' };
-  });
+  }, Date.now() - at < HOUR ? 15 * MIN : HOUR, at);
   if (rel === undefined) rel = await shield(repo).catch(() => null);
-  const x = rel || await changelog(repo).catch(() => null);
-  paint(repo, x); found.push({ p, x });
-})).then(news);
-versions(all);
+  return rel || await changelog(repo).catch(() => null);
+};
+
+/* Novedades: los repositorios con actividad más reciente, sea una subida o un release.
+   Si GitHub no responde se usa updates.json, que mantiene al día la Action updates.yml. Se lee del
+   repositorio y no de la web publicada, así no depende de que GitHub Pages se vuelva a generar. */
+const ago = (date, l) => {
+  const m = Math.max(1, Math.round((Date.now() - Date.parse(date)) / MIN)), f = new Intl.RelativeTimeFormat(l);
+  return m < 60 ? f.format(-m, 'minute') : m < 1440 ? f.format(-Math.round(m / 60), 'hour') : m < 10080 ? f.format(-Math.round(m / 1440), 'day')
+    : new Date(date).toLocaleDateString(l, { day: 'numeric', month: 'short', year: 'numeric' });
+};
+const news = async () => {
+  const list = await repos(), stale = !list || Date.now() - read('repos:2').t > 3 * MIN;
+  let items = await Promise.all((list || []).map(async r => {
+    const x = await version(r.name, r.pushed);
+    return { repo: r.name, v: x?.v, date: !x?.log && x?.date > r.pushed ? x.date : r.pushed };
+  }));
+  if (stale) {
+    const saved = await fetch(`${RAW}${USER}/HEAD/updates.json`).then(r => r.ok ? r.json() : []).catch(() => []);
+    for (const n of saved) {
+      const i = items.find(i => i.repo === n.repo);
+      if (!i) items.push(n); else if (n.date > i.date) Object.assign(i, n);
+    }
+  }
+  items = items.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+  const hide = !items.length;
+  $('news').innerHTML = items.map(({ repo, v, date }) => {
+    const p = all.find(p => p.repo === repo) || { repo, name: repo }, text = l => (v ? `v${v} · ` : '') + ago(date, l);
+    return `<li><a href="${GH}${esc(repo)}">${logo(p)}<span><b>${esc(p.name)}</b><small>${two(text('es'), text('en'))}</small></span></a></li>`;
+  }).join('');
+  $('updates').hidden = hide;
+  document.querySelector('.act a[href="#updates"]').hidden = hide;
+  measure(); mark();
+};
 
 /* Los repositorios públicos que aún no estén en projects.js salen al final. */
-remember('repos', async () => (await api(`users/${USER}/repos?per_page=100&sort=pushed`)).map(({ name, description, language, fork }) => ({ name, description, language, fork }))).then(repos => {
-  const known = new Set([USER, ...all.map(p => p.repo)]);
-  const items = (repos || []).filter(r => !r.fork && !known.has(r.name)).map(r => ({
+repos().then(async list => {
+  const pushed = Object.fromEntries((list || []).map(r => [r.name, r.pushed]));
+  const versions = items => Promise.all(items.map(async ({ repo }) => paint(repo, await version(repo, pushed[repo]))));
+  const known = new Set(all.map(p => p.repo));
+  const items = (list || []).filter(r => !known.has(r.name)).map(r => ({
     repo: r.name, name: r.name, es: r.description || 'Proyecto nuevo, todavía sin descripción.', en: r.description || 'New project, no description yet.', tech: r.language || '' }));
-  if (!items.length) return;
-  const c = { id: 'new', es: 'Recién publicados', en: 'Just published', textEs: 'Proyectos nuevos que aún no tienen categoría.', textEn: 'New projects that have no category yet.', items };
-  $('main').insertAdjacentHTML('beforeend', section(c)); $('nav').lastChild.insertAdjacentHTML('beforebegin', tab(c));
-  cats.push(c); measure(); mark();
-  versions(items);
+  if (items.length) {
+    const c = { id: 'new', es: 'Recién publicados', en: 'Just published', textEs: 'Proyectos nuevos que aún no tienen categoría.', textEn: 'New projects that have no category yet.', items };
+    $('main').insertAdjacentHTML('beforeend', section(c)); $('nav').lastChild.insertAdjacentHTML('beforebegin', tab(c));
+    cats.push(c); measure(); mark();
+  }
+  await versions([...all, ...items]);
+}).finally(() => {
+  news();
+  /* Con la página abierta, las novedades se actualizan solas. */
+  setInterval(() => document.hidden || news(), 5 * MIN);
+  document.addEventListener('visibilitychange', () => document.hidden || news());
 });
 
 }
