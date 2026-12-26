@@ -1,18 +1,23 @@
 [
   {
-    "repo": "PorfolioManager",
-    "v": "6.7.0",
-    "date": "2026-12-26T15:10:53Z"
-  },
-  {
-    "repo": "YT-Download",
-    "v": "1.1.1",
-    "date": "2026-12-26T15:03:56Z"
+    "repo": "Yapfast-utility-streamdesk",
+    "v": "1.1.0",
+    "date": "2026-12-26T19:24:18Z"
   },
   {
     "repo": "DockerManager",
-    "v": "1.10.0",
-    "date": "2026-12-26T15:02:07Z"
+    "v": "2.0.0",
+    "date": "2026-12-26T16:48:05Z"
+  },
+  {
+    "repo": "YT-Download",
+    "v": "1.1.2",
+    "date": "2026-12-26T16:45:58Z"
+  },
+  {
+    "repo": "PorfolioManager",
+    "v": "6.7.0",
+    "date": "2026-12-26T15:10:53Z"
   },
   {
     "repo": "VSCode-utility-streamdesk",
@@ -23,10 +28,5 @@
     "repo": "AircrakManager",
     "v": "1.0.1",
     "date": "2026-12-24T11:02:42Z"
-  },
-  {
-    "repo": "MetadataManager",
-    "v": "2.2.0",
-    "date": "2026-12-23T21:22:53Z"
   }
 ]
