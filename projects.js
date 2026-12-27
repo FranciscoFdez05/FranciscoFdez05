@@ -110,6 +110,10 @@ const CATEGORIES = [
         es: 'Extensión de GNOME Shell con 11 widgets de escritorio y ajustes para la barra superior y el dock de Ubuntu.',
         en: 'GNOME Shell extension with 11 desktop widgets and settings for the top bar and the Ubuntu dock.',
         tech: 'JavaScript · Ubuntu, GNOME 45 a 50', techEn: 'JavaScript · Ubuntu, GNOME 45 to 50' },
+      { repo: 'SkillDeck', name: 'SkillDeck', shot: 'assets/screenshot-es.png', field: '#4a3ed6', logo: 'assets/logo.png',
+        es: 'Organiza, edita y mejora tus skills de Claude Code, con historial, usos y tokens de cada una. Proyecto no oficial.',
+        en: 'Organise, edit and improve your Claude Code skills, with history, usage and tokens for each one. Unofficial project.',
+        tech: 'Rust · Windows' },
     ],
   },
   {

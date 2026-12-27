@@ -65,7 +65,7 @@ Click a type to see what each project does and its version.
 </details>
 
 <details>
-<summary><b>Tools</b> · FileTools, HashVerifier, MediaGrab, HttpServer, SystemShredder, widgetManager</summary>
+<summary><b>Tools</b> · FileTools, HashVerifier, MediaGrab, HttpServer, SystemShredder, widgetManager, SkillDeck</summary>
 
 | Project | What it does | Version |
 |---|---|---|
@@ -75,6 +75,7 @@ Click a type to see what each project does and its version.
 | [HttpServer](https://github.com/FranciscoFdez05/HttpSever) | Shares a file on your local network | ![](https://img.shields.io/github/v/release/FranciscoFdez05/HttpSever?label=&color=2346F0) |
 | [SystemShredder](https://github.com/FranciscoFdez05/SystemShredder) | Ends stuck processes and destroys files | ![](https://img.shields.io/github/v/release/FranciscoFdez05/SystemShredder?label=&color=2346F0) |
 | [widgetManager](https://github.com/FranciscoFdez05/widgetManager) | Desktop widgets for Ubuntu with GNOME |  |
+| [SkillDeck](https://github.com/FranciscoFdez05/SkillDeck/blob/HEAD/README.en.md) | Organises, edits and improves your Claude Code skills | ![](https://img.shields.io/github/v/release/FranciscoFdez05/SkillDeck?label=&color=2346F0) |
 
 </details>
 

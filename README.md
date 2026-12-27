@@ -65,7 +65,7 @@ Pulsa en cada tipo para ver qué hace cada proyecto y su versión.
 </details>
 
 <details>
-<summary><b>Herramientas</b> · FileTools, HashVerifier, MediaGrab, HttpServer, SystemShredder, widgetManager</summary>
+<summary><b>Herramientas</b> · FileTools, HashVerifier, MediaGrab, HttpServer, SystemShredder, widgetManager, SkillDeck</summary>
 
 | Proyecto | Qué hace | Versión |
 |---|---|---|
@@ -75,6 +75,7 @@ Pulsa en cada tipo para ver qué hace cada proyecto y su versión.
 | [HttpServer](https://github.com/FranciscoFdez05/HttpSever) | Comparte un archivo en tu red local | ![](https://img.shields.io/github/v/release/FranciscoFdez05/HttpSever?label=&color=2346F0) |
 | [SystemShredder](https://github.com/FranciscoFdez05/SystemShredder/blob/HEAD/docs/README-ESP.md) | Cierra procesos bloqueados y destruye archivos | ![](https://img.shields.io/github/v/release/FranciscoFdez05/SystemShredder?label=&color=2346F0) |
 | [widgetManager](https://github.com/FranciscoFdez05/widgetManager) | Widgets de escritorio para Ubuntu con GNOME |  |
+| [SkillDeck](https://github.com/FranciscoFdez05/SkillDeck) | Organiza, edita y mejora tus skills de Claude Code | ![](https://img.shields.io/github/v/release/FranciscoFdez05/SkillDeck?label=&color=2346F0) |
 
 </details>
 
