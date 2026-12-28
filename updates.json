@@ -1,5 +1,15 @@
 [
   {
+    "repo": "YT-Download",
+    "v": "1.2.0",
+    "date": "2026-12-28T17:10:31Z"
+  },
+  {
+    "repo": "Yapfast-utility-streamdesk",
+    "v": "1.2.0",
+    "date": "2026-12-28T16:50:57Z"
+  },
+  {
     "repo": "SkillDeck",
     "v": "0.9.0",
     "date": "2026-12-27T10:27:18Z"
@@ -10,19 +20,9 @@
     "date": "2026-12-26T20:51:15Z"
   },
   {
-    "repo": "Yapfast-utility-streamdesk",
-    "v": "1.1.0",
-    "date": "2026-12-26T19:24:18Z"
-  },
-  {
     "repo": "DockerManager",
     "v": "2.0.0",
     "date": "2026-12-26T17:06:33Z"
-  },
-  {
-    "repo": "YT-Download",
-    "v": "1.1.2",
-    "date": "2026-12-26T16:45:58Z"
   },
   {
     "repo": "PorfolioManager",
