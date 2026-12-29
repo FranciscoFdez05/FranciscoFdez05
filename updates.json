@@ -1,5 +1,15 @@
 [
   {
+    "repo": "PorfolioManager",
+    "v": "6.8.0",
+    "date": "2026-12-29T19:14:37Z"
+  },
+  {
+    "repo": "NetAnalyzer",
+    "v": "1.2.0",
+    "date": "2026-12-29T18:28:58Z"
+  },
+  {
     "repo": "SystemShredder",
     "v": "1.0.0",
     "date": "2026-12-29T17:49:39Z"
@@ -10,19 +20,9 @@
     "date": "2026-12-29T15:28:56Z"
   },
   {
-    "repo": "NetAnalyzer",
-    "v": "1.1.0",
-    "date": "2026-12-29T15:13:29Z"
-  },
-  {
     "repo": "SkillDeck",
     "v": "1.0.0",
     "date": "2026-12-29T14:00:53Z"
-  },
-  {
-    "repo": "PorfolioManager",
-    "v": "6.8.0",
-    "date": "2026-12-29T11:34:38Z"
   },
   {
     "repo": "YT-Download",
