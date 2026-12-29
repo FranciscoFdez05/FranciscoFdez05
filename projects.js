@@ -102,7 +102,7 @@ const CATEGORIES = [
         es: 'Comparte un archivo en tu red local en un par de clics y te da el comando para descargarlo.',
         en: 'Shares a file on your local network in a couple of clicks and gives you the command to download it.',
         tech: 'C#, .NET 10 · Windows' },
-      { repo: 'SystemShredder', name: 'SystemShredder', shot: 'img/image.png', field: '#a32833', color: '#c62f3b', glyph: '<path d="M14 10h20v14H14zM10 24h28M15 30v8M21 30v5M27 30v8M33 30v5"/>',
+      { repo: 'SystemShredder', name: 'SystemShredder', shot: 'assets/preview.png', field: '#1f7a5c', logo: 'assets/logo.svg',
         es: 'Cierra procesos bloqueados, averigua qué programa retiene un archivo y destruye archivos de forma segura.',
         en: 'Ends stuck processes, finds out which program is holding a file and securely destroys files.',
         tech: 'C · Windows' },
@@ -119,10 +119,10 @@ const CATEGORIES = [
   {
     id: 'security',
     es: 'Ciberseguridad', en: 'Cybersecurity',
-    textEs: 'Análisis de redes, metadatos y OSINT. Usa las de auditoría solo en sistemas propios o con autorización.',
-    textEn: 'Network analysis, metadata and OSINT. Use the auditing ones only on systems you own or are authorised to test.',
+    textEs: 'Análisis de redes, cifrado, metadatos y OSINT. Usa las de auditoría solo en sistemas propios o con autorización.',
+    textEn: 'Network analysis, encryption, metadata and OSINT. Use the auditing ones only on systems you own or are authorised to test.',
     items: [
-      { repo: 'NetAnalyzer', name: 'NetAnalyzer', field: '#34368f', logo: 'resources/logo.png',
+      { repo: 'NetAnalyzer', name: 'NetAnalyzer', shot: 'assets/preview.png', field: '#34368f', logo: 'resources/logo.png',
         es: 'Muestra en tiempo real qué programas se conectan a la red, a dónde y con qué reputación.',
         en: 'Shows in real time which programs connect to the network, where to, and the reputation of each address.',
         tech: 'C++17 · Windows (Linux y macOS sin probar)', techEn: 'C++17 · Windows (Linux and macOS untested)' },
@@ -138,6 +138,10 @@ const CATEGORIES = [
         es: 'Bot de Telegram que ejecuta herramientas OSINT a distancia, solo para los usuarios autorizados.',
         en: 'Telegram bot that runs OSINT tools remotely, for authorised users only.',
         tech: 'Python · Docker' },
+      { repo: 'omerta', name: 'Omertà', shot: 'assets/preview.png', field: '#6b2f45', logo: 'assets/logo.svg',
+        es: 'Cifra archivos y carpetas con contraseña o claves públicas, desde el escritorio o la terminal.',
+        en: 'Encrypts files and folders with a password or public keys, from the desktop app or the terminal.',
+        tech: 'Rust, TypeScript · Windows y Linux', techEn: 'Rust, TypeScript · Windows and Linux' },
     ],
   },
 ];

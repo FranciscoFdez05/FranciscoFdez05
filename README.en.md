@@ -80,7 +80,7 @@ Click a type to see what each project does and its version.
 </details>
 
 <details>
-<summary><b>Cybersecurity</b> · NetAnalyzer, MetadataManager, AircrackManager, OSINTelegramBot</summary>
+<summary><b>Cybersecurity</b> · NetAnalyzer, MetadataManager, AircrackManager, OSINTelegramBot, Omertà</summary>
 
 | Project | What it does | Version |
 |---|---|---|
@@ -88,6 +88,7 @@ Click a type to see what each project does and its version.
 | [MetadataManager](https://github.com/FranciscoFdez05/MetadataManager) | Reads, edits and removes metadata | ![](https://img.shields.io/github/v/release/FranciscoFdez05/MetadataManager?label=&color=2346F0) |
 | [AircrackManager](https://github.com/FranciscoFdez05/AircrakManager) | Audits Wi-Fi networks with aircrack-ng | ![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFranciscoFdez05%2FAircrakManager%2FHEAD%2FCHANGELOG.md&search=%23%23%20%5C%5B%28%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B%29&replace=v%241&label=&color=2346F0) |
 | [OSINTelegramBot](https://github.com/FranciscoFdez05/OSINTelegramBot) | Runs OSINT tools from Telegram | ![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFranciscoFdez05%2FOSINTelegramBot%2FHEAD%2FCHANGELOG.md&search=%23%23%20%5C%5B%28%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B%29&replace=v%241&label=&color=2346F0) |
+| [Omertà](https://github.com/FranciscoFdez05/omerta/blob/HEAD/README.en.md) | Encrypts files and folders with a password or public keys | ![](https://img.shields.io/github/v/release/FranciscoFdez05/omerta?label=&color=2346F0) |
 
 </details>
 
