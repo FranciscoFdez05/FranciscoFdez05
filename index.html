@@ -139,17 +139,19 @@ button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-decorat
 [hidden]{display:none!important}
 
 .radar{background:#04161d;color:#e4fbff;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding:12px}
-.scope{--t:6s;position:relative;width:100%;flex:none;max-width:min(350px,var(--h,396px) - 24px);aspect-ratio:1;border-radius:50%;background:linear-gradient(#1d5563,#1d5563) 50%/1px 100% no-repeat,linear-gradient(#1d5563,#1d5563) 50%/100% 1px no-repeat,radial-gradient(circle closest-side,#0000 32%,#1d5563 32.3% 33%,#0000 33.3% 65%,#1d5563 65.3% 66%,#0000 66.3% 98.6%,#2f8799 99%),#072530}
+.scope{--t:6s;--rx:30%;--ry:30%;--s:44px;position:relative;width:100%;flex:none;max-width:min(350px,var(--h,396px) - 24px);aspect-ratio:1;border-radius:50%;background:linear-gradient(#1d5563,#1d5563) 50%/1px 100% no-repeat,linear-gradient(#1d5563,#1d5563) 50%/100% 1px no-repeat,radial-gradient(circle closest-side,#0000 29.4%,#1d5563 29.7% 30.3%,#0000 30.6% 59.4%,#1d5563 59.7% 60.3%,#0000 60.6% 98.6%,#2f8799 99%),#072530}
 .scope::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#0000 270deg,#38d3ee99);animation:sweep var(--t) linear infinite}
 @keyframes sweep{to{transform:rotate(1turn)}}
 /* Cada punto se ilumina cuando el haz pasa por su ángulo (--a, en vueltas). */
-.scope a::before{content:"";position:absolute;top:4px;left:50%;width:48px;height:48px;margin-left:-24px;border-radius:50%;box-shadow:0 0 0 3px #7ff0ff,0 0 22px 8px #38d3ee;opacity:0;animation:ping var(--t) linear infinite;animation-delay:calc((var(--a) - 1)*var(--t))}
+.scope a::before{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:0 0 0 3px #7ff0ff,0 0 22px 8px #38d3ee;opacity:0;animation:ping var(--t) linear infinite;animation-delay:calc((var(--a) - 1)*var(--t))}
 @keyframes ping{0%{opacity:1;transform:scale(1)}30%,to{opacity:0;transform:scale(1.7)}}
 .stop::before,.stop a::before{animation-play-state:paused!important}
 #pause{position:absolute;right:4px;bottom:4px;width:44px;display:grid;place-items:center}
 #pause svg{width:18px;height:18px}
-.scope a{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px;border-radius:10px;font-size:13px;font-weight:700;text-shadow:0 0 4px #04161d,0 0 4px #04161d}
-.scope .logo{position:relative;width:48px;height:48px;border-radius:12px;box-shadow:0 0 0 5px #38d3ee38}
+/* El icono queda centrado sobre el anillo (--x, --y: dirección) y el nombre cuelga debajo. */
+.scope a{position:absolute;left:calc(50% + var(--x)*var(--rx));top:calc(50% + var(--y)*var(--ry));width:var(--s);height:var(--s);transform:translate(-50%,-50%);border-radius:12px;font-size:12px;font-weight:700;line-height:16px}
+.scope a span{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);padding:0 5px;border-radius:6px;background:#04161dcc;white-space:nowrap}
+.scope .logo{position:relative;display:block;width:100%;height:100%;border-radius:12px;box-shadow:0 0 0 3px #04161d,0 0 0 4px #38d3ee80}
 .scope a:hover .logo,.scope a:focus-visible .logo{box-shadow:0 0 0 4px #fff}
 
 /* Proyectos. Sin animaciones: secciones normales. Con animaciones: escenas fijas que avanzan con el scroll. */
@@ -177,8 +179,10 @@ nav a:focus-visible{outline-offset:-4px}
 nav i{position:absolute;left:0;bottom:0;height:3px;width:100px;background:#fff;border-radius:3px 3px 0 0;transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 [data-get]:empty{display:none}
 
-.pin{background:var(--bg,#171923);padding:clamp(40px,5vw,76px) 0}
-[data-motion=soft] section{position:relative;padding-bottom:36px;margin-bottom:-36px;background:var(--bg,#171923);border-radius:36px 36px 0 0}
+/* El fondo es más oscuro que el color de la categoría para que las tarjetas destaquen. */
+#stage section{--back:color-mix(in srgb,var(--bg,#171923) 58%,#000)}
+.pin{background:var(--back);padding:clamp(40px,5vw,76px) 0}
+[data-motion=soft] section{position:relative;padding-bottom:36px;margin-bottom:-36px;background:var(--back);border-radius:36px 36px 0 0}
 [data-motion=soft] .pin{border-radius:inherit}
 .head,.list{padding-inline:max(5vw,16px,(100vw - 1240px)/2)}
 .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 28px;align-items:center;margin-bottom:clamp(20px,3vw,40px)}
@@ -186,8 +190,15 @@ nav i{position:absolute;left:0;bottom:0;height:3px;width:100px;background:#fff;b
 .head p{color:var(--soft);margin-top:8px;max-width:62ch}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .list.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-article{display:flex;flex-direction:column;background:color-mix(in srgb,var(--bg,#171923) 90%,#fff);border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff1f}
+article{position:relative;display:flex;flex-direction:column;background:color-mix(in srgb,var(--bg,#171923) 86%,#fff);border-radius:20px;overflow:hidden;box-shadow:0 10px 28px #0006;cursor:pointer;transition:background-color .2s}
+/* El borde va encima para que la imagen no lo tape. */
+article::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff40;pointer-events:none;transition:box-shadow .2s}
 article.hit{box-shadow:0 0 0 3px #fff}
+@media(hover:hover){
+  article:hover{background:color-mix(in srgb,var(--bg,#171923) 80%,#fff)}
+  article:hover::after{box-shadow:inset 0 0 0 2px #ffffffb3}
+  article:hover:not(:has(.go a:hover)) .go a[href^="#readme/"]{background:#ffffff24}
+}
 .shot{display:grid;place-items:center;grid-template-rows:minmax(0,1fr);height:clamp(190px,19vw,280px);padding:clamp(16px,2vw,30px);overflow:hidden}
 .shot img{max-width:100%;max-height:100%;min-height:0;border-radius:6px;display:block}
 .shot .logo{width:112px;height:112px;object-fit:contain}
@@ -267,7 +278,7 @@ footer p+p{margin-top:12px}
   .icons .logo{width:min(52px,var(--h)*.14);height:min(52px,var(--h)*.14)}
   .task{height:36px}.task button{min-height:36px}
   .start{bottom:40px;padding:4px}.start>*{line-height:38px;min-height:38px}
-  .radar{padding:0}.scope{max-width:350px}
+  .radar{padding:0}.scope{max-width:350px;--rx:calc(50% - 55px);--ry:min(30%,var(--h)*.35);--s:36px}
 }
 @media(min-width:900px) and (max-width:1240px) and (max-height:850px){
   .keys{grid-template-columns:repeat(3,minmax(0,1fr));max-width:min(100%,(var(--h) - 34px)*1.5)}
@@ -278,6 +289,43 @@ footer p+p{margin-top:12px}
 @media(min-width:641px) and (max-width:899px){.icons{grid-template-columns:repeat(2,minmax(0,1fr))}.icons .logo{width:46px;height:46px}}
 @media(max-width:860px){footer.band{padding-bottom:96px}}
 @media(max-width:640px){.news ol{grid-template-columns:minmax(0,1fr)}.places{grid-template-columns:minmax(0,1fr)}.list,.list.three{grid-template-columns:minmax(0,1fr)}.shot{height:220px}.head{gap:0 16px}.head p{font-size:15px;line-height:1.4}}
+/* Lector de README. */
+#reader{width:min(960px,100vw - 32px);max-width:none;height:min(1100px,100vh - 48px);height:min(1100px,100dvh - 48px);max-height:none;padding:0;border:0;border-radius:20px;overflow:hidden;background:var(--bg);color:var(--ink)}
+#reader[open]{display:flex;flex-direction:column}
+[data-motion=full] #reader[open]{animation:up .2s ease-out}
+#reader::backdrop{background:#06070bcc}
+.rbar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 24px;border-bottom:1px solid var(--line)}
+.rbar h2{flex:1;font-size:20px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbar a{flex:none;font-weight:700;line-height:44px;padding:0 8px}
+.rbar button{flex:none;width:44px;padding:0;display:grid;place-items:center;border-radius:50%}
+.rbar button:hover{background:var(--line)}
+.rbar svg{width:20px;height:20px}
+.md{flex:1;overflow:auto;overscroll-behavior:contain;padding:24px clamp(16px,5vw,48px) 48px;font-size:16px;line-height:1.6;overflow-wrap:break-word}
+.md:focus-visible{outline-offset:-3px}
+.md>:first-child{margin-top:0}
+.md :is(p,ul,ol,pre,blockquote,details,.wide){margin:0 0 16px}
+.md :is(h1,h2,h3,h4,h5,h6){margin:28px 0 12px;line-height:1.25;letter-spacing:-.01em}
+.md h1{font-size:30px}.md h2{font-size:24px;padding-bottom:8px;border-bottom:1px solid var(--line)}.md h3{font-size:19px}.md :is(h4,h5,h6){font-size:16px}
+.md :is(ul,ol){padding-left:26px}
+.md li>:is(ul,ol){margin:4px 0}
+.md img{max-width:100%;height:auto;vertical-align:middle}
+.md :is(code,pre){font-family:"JetBrains Mono",Consolas,Menlo,monospace;font-size:14px;background:light-dark(#eef0f7,#1b1f30);border-radius:6px}
+.md code{padding:2px 6px}
+.md pre{padding:14px 16px;overflow:auto;border-radius:10px;line-height:1.5}
+.md pre code{padding:0;background:none}
+.md blockquote{padding:2px 0 2px 16px;border-left:4px solid var(--line);color:var(--soft)}
+.md blockquote.note{--c:light-dark(#1c3ad6,#9db0ff);border-color:var(--c);color:inherit}
+.md blockquote.warn{--c:light-dark(#9a5700,#ffc44d)}
+.md blockquote>b:first-child{display:block;color:var(--c)}
+.md blockquote>:last-child{margin-bottom:0}
+.md .wide{overflow-x:auto}
+.md table{border-collapse:collapse;font-size:15px}
+.md :is(th,td){border:1px solid var(--line);padding:7px 12px;overflow-wrap:normal;min-width:90px}
+.md hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.md summary{cursor:pointer;font-weight:700}
+@media(max-width:640px){#reader{width:100vw;height:100vh;height:100dvh;border-radius:0}.rbar{padding-left:16px}.go{gap:8px}.go a{padding:0 10px;font-size:15px}}
+@media(max-width:420px),(min-width:900px) and (max-width:1100px){.scope a{font-size:11px}}
+@media(max-width:420px){.scope{--rx:33%}}
 [data-motion=soft] :is(.box *,nav i){transition:none}
 [data-motion=soft] .box *:not(.scope,.scope a),[data-motion=soft] .bar::after{animation:none}
 [data-motion=soft] .scope{--t:10s}
@@ -318,6 +366,11 @@ footer p+p{margin-top:12px}
 
 <button type="button" id="up"></button>
 
+<dialog id="reader" aria-labelledby="reader-name">
+  <div class="rbar"><h2 id="reader-name"></h2><a id="reader-gh" target="_blank" rel="noopener"><span lang="es">Ver en GitHub</span><span lang="en">View on GitHub</span></a><button type="button" id="reader-x"></button></div>
+  <div class="md" id="reader-md" tabindex="0" role="region" aria-labelledby="reader-name"></div>
+</dialog>
+
 <script src="projects.js"></script>
 <script>
 {
@@ -333,7 +386,7 @@ const card = p => `<article id="${esc(p.repo)}">
   <div class="shot" style="background:${p.field || p.color || '#3b4256'}">${p.shot ? `<img src="${RAW}${p.repo}/HEAD/${p.shot}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : logo(p)}</div>
   <div class="info"><div class="name">${p.shot ? logo(p) : ''}<h3>${esc(p.name)}</h3><span class="ver" data-ver="${esc(p.repo)}"></span></div>
     <p>${two(p.es, p.en)}</p><p class="tech">${two(p.tech, p.techEn || p.tech)}</p>
-    <div class="go"><span data-get="${esc(p.repo)}"></span><a lang="es" href="${GH + p.repo}" aria-label="Ver en GitHub: ${esc(p.name)}">Ver en GitHub</a><a lang="en" href="${GH + p.repo}" aria-label="View on GitHub: ${esc(p.name)}">View on GitHub</a></div>
+    <div class="go"><span data-get="${esc(p.repo)}"></span><a href="#readme/${esc(p.repo)}" aria-label="README: ${esc(p.name)}">README</a><a href="${GH + p.repo}" aria-label="GitHub: ${esc(p.name)}">GitHub</a></div>
   </div></article>`;
 /* Dibujo de cada cabecera; se traza al entrar en la categoría. */
 const box = (x, y, w, h, r) => `<rect pathLength="1" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
@@ -455,6 +508,8 @@ const frame = now => {
 };
 const wake = () => { if (!busy) { busy = true; last = performance.now(); requestAnimationFrame(frame) } };
 addEventListener('wheel', e => {
+  /* Con el lector abierto solo se desplaza el README, no la página de detrás. */
+  if ($('reader').open) { if (!e.ctrlKey && !e.target.closest?.('#reader-md')) e.preventDefault(); return }
   if (!full() || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
   const own = e.target.closest?.('#say'); if (own && own.scrollHeight > own.clientHeight) return;
   e.preventDefault();
@@ -493,10 +548,96 @@ $('up').onclick = () => {
   if (!full()) return scrollTo({ top: 0, behavior: 'instant' });
   soft = sent = scrollY; trip = { from: soft, to: 0, t: performance.now(), ms: Math.min(1500, 650 + soft / 12) }; wake();
 };
-const route = () => go(decodeURIComponent(location.hash.slice(1)));
+/* Lector de README. Cada uno tiene su enlace (#readme/repositorio) y se cierra con el botón Atrás.
+   El texto se lee de GitHub sin gastar consultas de su API y se limpia antes de mostrarlo.
+   El idioma sale del propio README.md: si enlaza a su versión en el idioma de la web, se abre esa. */
+const LIBS = [['marked@18.4.5/lib/marked.umd.js', 'tVaVilzWswaJjthsz/Ae2W18+a01p/VwON5ZPyNwRltEpUKnzvti2sIN0wzU49S/'],
+  ['dompurify@3.5.2/dist/purify.min.js', 'Zde7GXYEqivtf6MDEdlJYlSvFw8HvMuFNe97MxA/ZaALvsMNSB/+vUheqcIZyTlL']];
+let libs, inside = false, leaving = false, turn = 0;
+const needLibs = () => libs ||= Promise.all(LIBS.map(([src, hash]) => new Promise((ok, no) => {
+  const s = Object.assign(document.createElement('script'), { src: 'https://cdn.jsdelivr.net/npm/' + src, integrity: 'sha384-' + hash, crossOrigin: 'anonymous', onload: ok, onerror: no });
+  document.head.append(s);
+}))).catch(e => { libs = null; throw e });
+const wanted = () => (location.hash.match(/^#readme\/(\w[\w.-]*)$/) || [])[1];
+const source = async (repo, path) => {
+  const r = await fetch(`${RAW}${repo}/HEAD/${path}`); if (!r.ok) throw new Error(r.status + ' ' + path);
+  return r.text();
+};
+const ALERTS = { NOTE: ['Nota', 'Note'], TIP: ['Consejo', 'Tip'], IMPORTANT: ['Importante', 'Important'], WARNING: ['Aviso', 'Warning', 1], CAUTION: ['Precaución', 'Caution', 1] };
+/* Convierte el Markdown en HTML seguro y adapta enlaces, imágenes, títulos y avisos. */
+const render = (text, repo, path) => {
+  const page = `${GH}${repo}/blob/HEAD/`, raw = `${RAW}${repo}/HEAD/`;
+  const url = (v, root) => { try { return new URL(v.startsWith('/') && !v.startsWith('//') ? root + v.slice(1) : v, root + path).href } catch { return '' } };
+  const box = DOMPurify.sanitize(marked.parse(text), { RETURN_DOM_FRAGMENT: true, SANITIZE_NAMED_PROPS: true, FORBID_TAGS: ['style', 'form', 'button', 'textarea', 'select'], FORBID_ATTR: ['style', 'class', 'lang'] });
+  for (const i of box.querySelectorAll('img')) { i.src = url(i.getAttribute('src') || '', raw); i.loading = 'lazy' }
+  for (const i of box.querySelectorAll('source[srcset]')) i.srcset = url(i.getAttribute('srcset').trim().split(/\s/)[0], raw);
+  for (const a of box.querySelectorAll('a[href]')) {
+    const h = a.getAttribute('href'); if (h.startsWith('#')) continue;
+    a.href = url(h, page);
+    const m = a.href.startsWith(page) && a.href.slice(page.length).match(/^(?:[\w.-]+\/)*README[\w.-]*\.md(?=$|#)/i);
+    if (m) a.dataset.file = m[0]; else { a.target = '_blank'; a.rel = 'noopener' }
+  }
+  const seen = {};
+  for (const h of box.querySelectorAll('h1,h2,h3,h4,h5,h6')) {
+    const id = h.textContent.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}_\- ]/gu, '').replaceAll(' ', '-'), n = seen[id] = (seen[id] ?? -1) + 1;
+    h.id = 'readme-' + id + (n ? '-' + n : '');
+  }
+  for (const t of box.querySelectorAll('table')) { const d = document.createElement('div'); d.className = 'wide'; t.replaceWith(d); d.append(t) }
+  for (const q of box.querySelectorAll('blockquote')) {
+    const t = q.querySelector('p')?.firstChild, m = t?.nodeType === 3 && t.data.match(/^\s*\[!(\w+)\]\s*/), a = m && ALERTS[m[1].toUpperCase()]; if (!a) continue;
+    t.data = t.data.slice(m[0].length); q.className = a[2] ? 'note warn' : 'note'; q.insertAdjacentHTML('afterbegin', `<b>${two(a[0], a[1])}</b>`);
+  }
+  return box;
+};
+const openReadme = async (repo, file) => {
+  const me = ++turn, md = $('reader-md');
+  $('reader-name').textContent = cats.flatMap(c => c.items).find(p => p.repo === repo)?.name || repo;
+  $('reader-gh').href = GH + repo + (file ? '/blob/HEAD/' + file : '');
+  md.innerHTML = `<p role="status">${two('Cargando el README…', 'Loading the README…')}</p>`;
+  if (!$('reader').open) { stop(); $('reader').showModal(); md.focus({ preventScroll: true }) }
+  try {
+    let path = file || 'README.md', [text] = await Promise.all([source(repo, path), needLibs()]);
+    if (!file) {
+      const l = document.documentElement.lang === 'es' ? 'es|esp' : 'en|eng';
+      const other = text.match(new RegExp(`(?:\\]\\(|href=")(?:\\./)?((?:[\\w.-]+/)*README[._-](?:${l})\\.md)`, 'i'))?.[1];
+      if (other) try { text = await source(repo, other); path = other } catch {}
+    }
+    if (me !== turn) return;
+    md.replaceChildren(render(text, repo, path)); md.scrollTop = 0;
+  } catch {
+    if (me === turn) md.innerHTML = `<p role="status">${two('No se ha podido cargar el README. Puedes leerlo en GitHub.', 'The README could not be loaded. You can read it on GitHub.')}</p>`;
+  }
+};
+$('reader-md').addEventListener('click', e => {
+  const a = e.target.closest('a[href]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const h = a.getAttribute('href');
+  if (h.startsWith('#')) {
+    e.preventDefault(); e.stopPropagation();
+    let id = h.slice(1); try { id = decodeURIComponent(id) } catch {}
+    ($('readme-' + id.toLowerCase()) || $('user-content-' + id))?.scrollIntoView();
+  } else if (a.dataset.file) { e.preventDefault(); openReadme(wanted(), a.dataset.file) }
+});
+$('reader-x').onclick = () => $('reader').close();
+$('reader').addEventListener('click', e => { if (e.target === $('reader')) $('reader').close() });
+$('reader').addEventListener('close', () => {
+  turn++; $('reader-md').replaceChildren();
+  const repo = wanted(); if (!repo) return;
+  if (inside) { leaving = true; history.back() } else history.replaceState(null, '', '#' + repo);
+});
+/* Al llegar con el enlace directo a un README, detrás queda su proyecto. */
+const route = first => {
+  const repo = wanted(); if (!repo) { let id = location.hash.slice(1); try { id = decodeURIComponent(id) } catch {} return go(id) }
+  if (first) go(repo); else inside = true;
+  openReadme(repo); return true;
+};
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
   if (go(decodeURIComponent(a.hash.slice(1)), true)) { e.preventDefault(); if (a.hash !== location.hash) history.pushState(null, '', a.hash) }
+});
+/* Pulsar en cualquier parte de una tarjeta abre su README, salvo en sus botones o al seleccionar texto. */
+$('main').addEventListener('click', e => {
+  if (e.target.closest('a,button') || e.ctrlKey || e.metaKey || e.shiftKey || !getSelection().isCollapsed) return;
+  e.target.closest('article')?.querySelector('a[href^="#readme/"]').click();
 });
 /* Con el teclado, la tarjeta enfocada se coloca a la vista. */
 $('main').addEventListener('focusin', e => {
@@ -505,10 +646,14 @@ $('main').addEventListener('focusin', e => {
 });
 document.querySelector('header').addEventListener('focusin', () => { if (full() && innerWidth >= 900 && scrollY > innerHeight * .3) scrollTo({ top: 0, behavior: 'instant' }) });
 addEventListener('scroll', wake, { passive: true });
-addEventListener('popstate', () => route() || scrollTo({ top: 0, behavior: 'instant' }));
+addEventListener('popstate', () => {
+  if (leaving) { leaving = false; if (!wanted()) return }
+  if ($('reader').open && !wanted()) return $('reader').close();
+  route() || scrollTo({ top: 0, behavior: 'instant' });
+});
 let wide = innerWidth, tall = innerHeight;
 addEventListener('resize', () => { if (innerWidth === wide && Math.abs(innerHeight - tall) < 120) return; wide = innerWidth; tall = innerHeight; measure(); mark() });
-document.fonts?.ready.then(() => { measure(); mark(); route() });
+document.fonts?.ready.then(() => { measure(); mark(); route(true) });
 const PAUSE = 'M7 4v12M13 4v12', PLAY = 'M6 3.500l10 6.500-10 6.500z';
 const icon = d => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const label = () => { const on = full(); $('motion').innerHTML = icon(on ? PAUSE : PLAY) + `<span>${two(on ? 'Quitar animaciones' : 'Activar animaciones', on ? 'Turn off animations' : 'Turn on animations')}</span>` };
@@ -520,6 +665,7 @@ $('motion').onclick = () => {
 };
 label();
 $('up').innerHTML = icon('M10 17V3M4 9l6-6 6 6');
+$('reader-x').innerHTML = icon('M4 4l12 12M16 4L4 16');
 
 /* Portada: un dibujo por categoría, con sus proyectos dentro. */
 const pick = (p, attr = '') => `<a href="#${esc(p.repo)}"${attr}>${logo(p)}<span>${esc(p.short || p.name)}</span></a>`;
@@ -531,8 +677,8 @@ const KEYS = [
   ['light', 'M10 7a3 3 0 1 0 0 6 3 3 0 1 0 0-6zM10 1.500v2M10 16.500v2M1.500 10h2M16.500 10h2M4 4l1.400 1.400M14.600 14.600L16 16M4 16l1.400-1.400M14.600 5.400L16 4', 'Brillo', 'Brightness'],
   ['list', 'M10 3v13M4.500 10.500L10 16l5.500-5.500', 'Ver todos', 'See all'],
 ];
-const SPOTS = [[26, 35], [66, 29], [32, 70], [74, 64], [50, 50], [50, 25]];
-const angle = ([x, y]) => ((Math.atan2(x - 50, 50 - y) / (2 * Math.PI)) + 1) % 1;
+/* Reparte los proyectos a la misma distancia sobre el anillo, desde arriba y en el sentido del haz. */
+const spot = (n, of) => { const t = 2 * Math.PI * n / of; return `--x:${Math.sin(t).toFixed(3)};--y:${(-Math.cos(t)).toFixed(3)};--a:${(n / of).toFixed(3)}` };
 const PLACES = {
   'stream-deck': i => `<div class="box deck"><div class="keys" id="keys">${i.map(p => pick(p)).join('')}${KEYS.slice(0, Math.max(0, 9 - i.length)).map(([id, d, es, en]) => `<button type="button" id="k-${id}">${icon(d)}${two(es, en)}</button>`).join('')}</div></div>`,
   extensions: i => `<div class="box browser" id="browser"><div class="tabs"><span>${two('Extensiones', 'Extensions')}</span><i></i></div>
@@ -547,7 +693,7 @@ const PLACES = {
     <div class="start" id="start" hidden><b>${two('Hola, soy Francisco', "Hi, I'm Francisco")}</b><a href="https://github.com/${USER}">${two('Abrir mi GitHub', 'Open my GitHub')}</a><button type="button" id="wall">${two('Cambiar el fondo', 'Change wallpaper')}</button><button type="button" id="power">${two('Apagar', 'Shut down')}</button></div>
     <div class="task"><button type="button" id="win" aria-expanded="false" aria-controls="start" aria-label="Inicio / Start"><svg viewBox="0 0 18 18" fill="#fff" aria-hidden="true"><path d="M1 1h7v7H1zM10 1h7v7h-7zM1 10h7v7H1zM10 10h7v7h-7z"/></svg></button><button type="button" id="clock"></button></div>
     <button type="button" class="off-screen" id="wake" hidden>${two('Pulsa para encender', 'Press to turn on')}</button></div>`,
-  security: i => `<div class="box radar"><div class="scope" id="scope">${i.map((p, n) => pick(p, ` style="left:${SPOTS[n % 6][0]}%;top:${SPOTS[n % 6][1]}%;--a:${angle(SPOTS[n % 6]).toFixed(3)}"`)).join('')}</div>
+  security: i => `<div class="box radar"><div class="scope" id="scope">${i.map((p, n) => pick(p, ` style="${spot(n, i.length)}"`)).join('')}</div>
     <button type="button" id="pause" aria-pressed="false" aria-label="Pausar el radar / Pause the radar">${icon(PAUSE)}</button></div>`,
 };
 $('places').insertAdjacentHTML('beforeend', CATEGORIES.filter(c => PLACES[c.id]).map(c => `<div class="place ${c.id}"><a href="#${c.id}">${two(c.es, c.en)}</a>${PLACES[c.id](c.items)}</div>`).join(''));
@@ -613,6 +759,7 @@ $('pause').onclick = () => {
 const setLang = l => {
   document.documentElement.lang = l;
   $('up').setAttribute('aria-label', l === 'es' ? 'Volver arriba' : 'Back to top'); $('up').title = l === 'es' ? 'Volver arriba' : 'Back to top';
+  $('reader-x').setAttribute('aria-label', l === 'es' ? 'Cerrar' : 'Close');
   document.title = l === 'es' ? 'Proyectos de Francisco' : "Francisco's projects";
   $('cmd-in').placeholder = l === 'es' ? 'escribe «ayuda»' : 'type "help"'; tick();
   measure(); mark();
