@@ -65,7 +65,7 @@ Click a type to see what each project does and its version.
 </details>
 
 <details>
-<summary><b>Tools</b> · FileTools, HashVerifier, MediaGrab, HttpServer, SystemShredder, widgetManager, SkillDeck</summary>
+<summary><b>Tools</b> · FileTools, HashVerifier, MediaGrab, HttpServer, SystemShredder, SkillDeck</summary>
 
 | Project | What it does | Version |
 |---|---|---|
@@ -74,8 +74,18 @@ Click a type to see what each project does and its version.
 | [MediaGrab](https://github.com/FranciscoFdez05/MediaGrab) | Downloads video or audio with yt-dlp | ![](https://img.shields.io/github/v/release/FranciscoFdez05/MediaGrab?label=&color=2346F0) |
 | [HttpServer](https://github.com/FranciscoFdez05/HttpSever) | Shares a file on your local network | ![](https://img.shields.io/github/v/release/FranciscoFdez05/HttpSever?label=&color=2346F0) |
 | [SystemShredder](https://github.com/FranciscoFdez05/SystemShredder) | Ends stuck processes and destroys files | ![](https://img.shields.io/github/v/release/FranciscoFdez05/SystemShredder?label=&color=2346F0) |
-| [widgetManager](https://github.com/FranciscoFdez05/widgetManager) | Desktop widgets for Ubuntu with GNOME |  |
 | [SkillDeck](https://github.com/FranciscoFdez05/SkillDeck/blob/HEAD/README.en.md) | Organises, edits and improves your Claude Code skills | ![](https://img.shields.io/github/v/release/FranciscoFdez05/SkillDeck?label=&color=2346F0) |
+
+</details>
+
+<details>
+<summary><b>Monitors and widgets</b> · PCMonitor, LogiBattery, widgetManager</summary>
+
+| Project | What it does | Version |
+|---|---|---|
+| [PCMonitor](https://github.com/FranciscoFdez05/PCMonitor/blob/HEAD/README.en.md) | Shows your PC's temperature, usage and power draw on your iPhone | ![](https://img.shields.io/github/v/release/FranciscoFdez05/PCMonitor?label=&color=2346F0) |
+| [LogiBattery](https://github.com/FranciscoFdez05/LogiBattery/blob/HEAD/README.en.md) | Shows the battery of your Logitech devices in the Windows tray | ![](https://img.shields.io/github/v/release/FranciscoFdez05/LogiBattery?label=&color=2346F0) |
+| [widgetManager](https://github.com/FranciscoFdez05/widgetManager/blob/HEAD/README.en.md) | Desktop widgets for Ubuntu with GNOME | ![](https://img.shields.io/github/v/release/FranciscoFdez05/widgetManager?label=&color=2346F0) |
 
 </details>
 
